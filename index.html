@@ -3,293 +3,171 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roblox AI Video Generator</title>
-<meta name="description" content="Create amazing Roblox AI videos from your imagination.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROBLOX AI VIDEO</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-  --bg:#080914;
-  --panel:#121426;
-  --border:#292b48;
-  --purple:#8957ff;
-  --blue:#477dff;
-  --text:#f5f5ff;
-  --muted:#9295b2;
-}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,Arial,sans-serif;min-height:100vh;
-}
-body:before{
-  content:"";position:fixed;width:500px;height:500px;
-  background:#652aff;filter:blur(180px);opacity:.13;
-  top:-220px;left:20%;pointer-events:none;z-index:-1;
-}
-nav{
-  height:72px;padding:0 7%;display:flex;align-items:center;
-  justify-content:space-between;border-bottom:1px solid #ffffff15;
-  background:#080914dd;position:relative;
-}
-.logo{font-size:19px;font-weight:900;letter-spacing:-.7px}
-.logo span{color:#a98aff}
-.pill{
-  color:#c4adff;background:#8957ff20;border:1px solid #8957ff55;
-  padding:8px 13px;border-radius:30px;font-size:11px;font-weight:700;
-}
-.hero{text-align:center;padding:76px 18px 40px}
-.tag{
-  display:inline-block;padding:9px 14px;border:1px solid #8957ff66;
-  background:#8957ff19;color:#c6b1ff;border-radius:30px;
-  font-size:11px;font-weight:800;margin-bottom:22px;
-}
-h1{
-  font-size:clamp(37px,7vw,65px);line-height:1.1;
-  letter-spacing:-2.8px;margin:0 auto 18px;font-weight:900;
-}
-.gradient{
-  background:linear-gradient(90deg,#b18aff,#62a1ff);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero p{
-  color:var(--muted);font-size:15px;line-height:1.8;
-  max-width:580px;margin:auto;
-}
-main{max-width:850px;padding:0 18px 70px;margin:auto}
-.panel{
-  background:linear-gradient(145deg,#171a30,#101323);
-  border:1px solid var(--border);border-radius:20px;
-  padding:27px;margin-bottom:20px;
-  box-shadow:0 18px 55px #0003;
-}
-.panel h2{font-size:19px;margin:0 0 8px}
-.sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 22px}
-label{display:block;font-size:13px;font-weight:700;margin:18px 0 9px;color:#e2e1f5}
-textarea,select{
-  width:100%;background:#0b0e1e;color:white;
-  border:1px solid #343653;border-radius:12px;
-  padding:15px;font:14px Inter,Arial;outline:none;
-}
-textarea{min-height:155px;resize:vertical;line-height:1.7}
-textarea:focus,select:focus{border-color:#986cff;box-shadow:0 0 0 3px #8957ff20}
-textarea::placeholder{color:#737792}
-select option{background:#121426}
-.info{
-  margin-top:13px;padding:13px;border-radius:11px;
-  background:#8957ff12;border:1px solid #8957ff30;
-  color:#c4b4ff;font-size:12px;line-height:1.7;
-}
-.primary{
-  width:100%;margin-top:22px;padding:17px;border:0;border-radius:12px;
-  color:white;font-weight:900;font-size:15px;cursor:pointer;
-  background:linear-gradient(100deg,#7847ef,#477dff);
-  box-shadow:0 8px 30px #754cff35;transition:.2s;
-}
-.primary:hover{transform:translateY(-2px)}
-.primary:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.status{
-  text-align:center;color:#a9abc3;font-size:13px;
-  margin-top:17px;line-height:1.7;min-height:24px;
-}
-.spinner{
-  display:inline-block;width:15px;height:15px;
-  border:2px solid #ffffff35;border-top-color:#b89aff;
-  border-radius:50%;animation:spin .8s linear infinite;
-  vertical-align:middle;margin-right:8px;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.result{
-  display:none;margin-top:20px;padding-top:20px;
-  border-top:1px solid #ffffff17;
-}
-video{width:100%;border-radius:13px;background:#000;margin-top:12px}
-.download{
-  display:block;text-align:center;text-decoration:none;
-  background:#202a40;color:white;padding:14px;border-radius:11px;
-  margin-top:13px;font-size:13px;font-weight:800;
-}
-.error{color:#ff9292}
-footer{
-  text-align:center;border-top:1px solid #ffffff13;
-  padding:28px 15px;color:#6f7390;font-size:12px;
-}
-@media(max-width:600px){
-  nav{padding:0 16px;height:65px}
-  .logo{font-size:16px}
-  .pill{font-size:9px;padding:7px 9px}
-  .hero{padding:58px 15px 32px}
-  h1{letter-spacing:-1.8px}
-  .hero p{font-size:13px}
-  main{padding:0 12px 45px}
-  .panel{padding:19px}
-}
+body{margin:0;background:#090a16;color:#fff;font-family:Inter,Arial,sans-serif}
+nav{height:70px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #282943}
+.logo{font-weight:900;font-size:19px}.logo span{color:#a47aff}
+.pill{font-size:11px;color:#c7b4ff;border:1px solid #6242a5;padding:8px 12px;border-radius:30px}
+.hero{text-align:center;padding:75px 18px 40px}
+.tag{font-size:11px;color:#c5aaff;background:#8a54ff20;border:1px solid #8a54ff55;padding:9px 14px;border-radius:30px;display:inline-block}
+h1{font-size:clamp(38px,7vw,65px);line-height:1.1;letter-spacing:-2px;margin:24px 0 15px;font-weight:900}
+.gradient{background:linear-gradient(90deg,#b38aff,#5a9bff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{color:#999bb5;line-height:1.8;font-size:14px;max-width:560px;margin:auto}
+main{max-width:780px;margin:auto;padding:0 16px 70px}
+.panel{background:#141629;border:1px solid #30314d;border-radius:20px;padding:26px}
+h2{font-size:20px;margin:0 0 9px}
+.sub{font-size:13px;color:#999bb5;line-height:1.7;margin:0 0 23px}
+label{display:block;font-size:13px;font-weight:700;margin:19px 0 9px}
+textarea,select{width:100%;background:#0b0d1c;color:white;border:1px solid #363852;border-radius:12px;padding:15px;font:14px Inter;outline:none}
+textarea{height:155px;resize:vertical;line-height:1.7}
+textarea:focus,select:focus{border-color:#986aff}
+textarea::placeholder{color:#777990}
+.info{margin-top:14px;padding:14px;background:#8654ff13;border:1px solid #8654ff35;border-radius:11px;color:#c6b4ff;font-size:12px;line-height:1.8}
+button{width:100%;padding:17px;margin-top:22px;border:0;border-radius:12px;background:linear-gradient(100deg,#8249f5,#477dff);color:white;font-size:14px;font-weight:900;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+#status{text-align:center;color:#a8a9c0;font-size:13px;margin-top:18px;min-height:24px;line-height:1.7}
+.error{color:#ff9999!important}
+#result{display:none;margin-top:24px;border-top:1px solid #34354a;padding-top:22px}
+video{width:100%;border-radius:12px;background:#000;margin-top:12px}
+.download{display:block;text-decoration:none;text-align:center;background:#282b45;color:white;border-radius:11px;padding:15px;margin-top:13px;font-size:13px;font-weight:800}
+footer{text-align:center;padding:25px;color:#74768f;border-top:1px solid #22243a;font-size:11px}
+@media(max-width:600px){nav{padding:0 15px}.logo{font-size:15px}.pill{font-size:9px}.hero{padding-top:55px}main{padding-left:12px;padding-right:12px}.panel{padding:19px}}
 </style>
 </head>
 <body>
-
 <nav>
-  <div class="logo">🎮 ROBLOX <span>AI VIDEO</span></div>
-  <div class="pill">✦ AI VIDEO GENERATOR</div>
+ <div class="logo">🎮 ROBLOX <span>AI VIDEO</span></div>
+ <div class="pill">✦ AI VIDEO GENERATOR</div>
 </nav>
 
 <section class="hero">
-  <div class="tag">⚡ CREATE VIDEOS WITH AI</div>
-  <h1>Your Ideas.<br><span class="gradient">Roblox Videos.</span></h1>
-  <p>
-    Turn your imagination into amazing Roblox 3D videos.
-    Describe your scene and let AI bring it to life.
-  </p>
+ <div class="tag">⚡ POWERED BY AI</div>
+ <h1>Your Ideas.<br><span class="gradient">Roblox Videos.</span></h1>
+ <p>Turn your imagination into amazing Roblox 3D videos. Write your idea and let AI bring it to life!</p>
 </section>
 
 <main>
-  <section class="panel">
-    <h2>🎬 Create your video</h2>
-    <p class="sub">Describe the Roblox video you want to create.</p>
+ <section class="panel">
+  <h2>🎬 Create your video</h2>
+  <p class="sub">Describe the Roblox video you want to generate.</p>
 
-    <label for="prompt">Your video prompt</label>
-    <textarea id="prompt" maxlength="1500"
-      placeholder="Example: Two Roblox friends are exploring a mysterious forest at night. Suddenly, a giant glowing monster appears behind them. Cinematic camera movement, dramatic lighting..."></textarea>
+  <label for="prompt">Video prompt</label>
+  <textarea id="prompt" maxlength="1500" placeholder="Example: Two Roblox friends explore a mysterious forest. Suddenly, a giant dragon appears behind them. Cinematic camera, exciting adventure, beautiful 3D animation..."></textarea>
 
-    <label for="format">Video format</label>
-    <select id="format">
-      <option value="16:9">Landscape — YouTube (16:9)</option>
-      <option value="9:16">Portrait — Shorts / TikTok (9:16)</option>
-    </select>
+  <label for="format">Video format</label>
+  <select id="format">
+   <option value="16:9">YouTube — Landscape (16:9)</option>
+   <option value="9:16">Shorts / TikTok — Portrait (9:16)</option>
+  </select>
 
-    <div class="info">
-      🎮 Roblox 3D style is automatically included.<br>
-      ⏱ Initial test: 5 seconds · 480p resolution.
-    </div>
+  <div class="info">
+   🎮 Roblox 3D animation style<br>
+   ⏱ First version: 5 seconds<br>
+   🎥 Resolution: 480p
+  </div>
 
-    <button class="primary" id="generateBtn" onclick="generateVideo()">
-      ✨ GENERATE ROBLOX VIDEO
-    </button>
+  <button id="generateBtn" onclick="generateVideo()">✨ GENERATE ROBLOX VIDEO</button>
+  <div id="status">Ready to create your video.</div>
 
-    <div class="status" id="status">
-      Ready to create your video.
-    </div>
-
-    <div class="result" id="result">
-      <h2>🎉 Your video is ready!</h2>
-      <video id="video" controls playsinline></video>
-      <a class="download" id="download" href="#" target="_blank" rel="noopener">
-        ⬇ DOWNLOAD VIDEO
-      </a>
-    </div>
-  </section>
+  <div id="result">
+   <h2>🎉 Your video is ready!</h2>
+   <video id="video" controls playsinline></video>
+   <a id="download" class="download" href="#" target="_blank" rel="noopener">⬇ DOWNLOAD VIDEO</a>
+  </div>
+ </section>
 </main>
 
-<footer>
-  ROBLOX AI VIDEO GENERATOR · POWERED BY MAGIC HOUR
-</footer>
+<footer>ROBLOX AI VIDEO GENERATOR · POWERED BY MAGIC HOUR</footer>
 
 <script>
 const API = "https://roblox-video-api.zikirovich0604.workers.dev";
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-
-function showStatus(message, isError = false) {
-  const status = document.getElementById("status");
-  status.className = "status" + (isError ? " error" : "");
-  status.textContent = message;
+function status(message,error=false){
+ const el=document.getElementById("status");
+ el.textContent=message;
+ el.className=error?"error":"";
 }
 
-async function generateVideo() {
-  const promptInput = document.getElementById("prompt");
-  const button = document.getElementById("generateBtn");
-  const result = document.getElementById("result");
-  const video = document.getElementById("video");
-  const download = document.getElementById("download");
+async function generateVideo(){
+ const prompt=document.getElementById("prompt").value.trim();
+ const btn=document.getElementById("generateBtn");
+ const result=document.getElementById("result");
+ const video=document.getElementById("video");
+ const download=document.getElementById("download");
 
-  const userPrompt = promptInput.value.trim();
+ if(!prompt){status("Please write your video idea first.",true);return;}
 
-  if (!userPrompt) {
-    showStatus("Please write a video prompt first.", true);
-    promptInput.focus();
+ btn.disabled=true;
+ btn.textContent="⏳ GENERATING...";
+ result.style.display="none";
+ video.removeAttribute("src");
+
+ const fullPrompt=
+ "Create a high quality Roblox-style 3D animated video. "+
+ "Use blocky Roblox characters, recognizable Roblox game aesthetics, "+
+ "detailed environments, cinematic camera movements and beautiful lighting. "+
+ "Scene: "+prompt;
+
+ try{
+  status("Connecting to Magic Hour AI...");
+
+  const response=await fetch(API+"/generate",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    prompt:fullPrompt,
+    aspect_ratio:document.getElementById("format").value
+   })
+  });
+
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error?.message||data.message||data.error||"Generation request failed.");
+
+  if(!data.id) throw new Error("Project ID was not returned. Check the API response.");
+
+  const id=data.id;
+  status("Video generation started! Please wait...");
+
+  for(let i=0;i<60;i++){
+   await new Promise(resolve=>setTimeout(resolve,8000));
+
+   const check=await fetch(API+"/status?id="+encodeURIComponent(id));
+   const current=await check.json();
+
+   if(!check.ok) throw new Error(current.error?.message||current.message||"Could not check video status.");
+
+   if(current.status==="complete"){
+    const url=current.downloads?.[0]?.url||current.download?.url;
+    if(!url) throw new Error("Video completed, but the download link is missing.");
+
+    video.src=url;
+    download.href=url;
+    download.download="roblox-ai-video.mp4";
+    result.style.display="block";
+    status("Your video is ready! 🎉");
+    result.scrollIntoView({behavior:"smooth"});
     return;
+   }
+
+   if(current.status==="error"||current.status==="canceled"){
+    throw new Error(current.error?.message||current.error||"Video generation failed.");
+   }
+
+   status("AI is creating your Roblox video... ("+current.status+")");
   }
 
-  button.disabled = true;
-  button.textContent = "⏳ GENERATING...";
-  result.style.display = "none";
-  video.removeAttribute("src");
-  download.removeAttribute("href");
+  throw new Error("Video is taking longer than expected. Check again later.");
 
-  const format = document.getElementById("format").value;
-  const fullPrompt =
-    "Create a high-quality Roblox-style 3D animated video. " +
-    "Use recognizable blocky Roblox characters, Roblox environments, " +
-    "polished 3D animation, cinematic camera movement and detailed lighting. " +
-    "Scene description: " + userPrompt;
-
-  try {
-    showStatus("Connecting to AI video generator...");
-
-    const response = await fetch(API + "/generate", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({prompt: fullPrompt, aspect_ratio: format})
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || data.error || "Video request failed.");
-    }
-
-    if (!data.id) {
-      throw new Error("The AI did not return a video project ID.");
-    }
-
-    const projectId = data.id;
-    showStatus("Video generation started. Please wait...");
-
-    for (let attempt = 0; attempt < 60; attempt++) {
-      await sleep(8000);
-
-      const check = await fetch(
-        API + "/status?id=" + encodeURIComponent(projectId)
-      );
-
-      const statusData = await check.json();
-
-      if (!check.ok) {
-        throw new Error(statusData.message || statusData.error || "Status check failed.");
-      }
-
-      if (statusData.status === "complete") {
-        const videoUrl = statusData.downloads?.[0]?.url;
-
-        if (!videoUrl) {
-          throw new Error("Video completed, but no download link was returned.");
-        }
-
-        video.src = videoUrl;
-        download.href = videoUrl;
-        download.download = "roblox-ai-video.mp4";
-        result.style.display = "block";
-        showStatus("Your Roblox video is ready! 🎉");
-        result.scrollIntoView({behavior:"smooth", block:"start"});
-        return;
-      }
-
-      if (statusData.status === "error" || statusData.status === "canceled") {
-        throw new Error(statusData.error || "Video generation failed.");
-      }
-
-      showStatus("AI is creating your video... Status: " + statusData.status);
-    }
-
-    throw new Error("Generation is taking longer than expected. Try checking again later.");
-
-  } catch (error) {
-    showStatus("Error: " + error.message, true);
-  } finally {
-    button.disabled = false;
-    button.textContent = "✨ GENERATE ROBLOX VIDEO";
-  }
+ }catch(e){
+  status("Error: "+e.message,true);
+ }finally{
+  btn.disabled=false;
+  btn.textContent="✨ GENERATE ROBLOX VIDEO";
+ }
 }
 </script>
 </body>
