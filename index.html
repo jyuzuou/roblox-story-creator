@@ -3,74 +3,193 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roblox Story Creator</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
-  text-align: center;
-  padding: 30px 15px;
-}
-.container {
-  max-width: 600px;
-  margin: auto;
-  background: #1e293b;
-  padding: 25px;
-  border-radius: 15px;
-}
-textarea {
-  width: 95%;
-  height: 150px;
-  padding: 10px;
-  border-radius: 8px;
-  font-size: 16px;
-}
-button {
-  background: #f59e0b;
-  border: none;
-  padding: 12px 25px;
-  margin-top: 15px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-}
-#result {
-  margin-top: 20px;
-  white-space: pre-wrap;
-  text-align: left;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f8fafc;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#312e81,#7c3aed)}
+header h1{font-size:30px;margin:0 0 10px}
+header p{color:#e0e7ff}
+main{max-width:850px;margin:25px auto;padding:15px}
+.panel{background:#151e32;border:1px solid #293650;border-radius:16px;padding:20px;margin-bottom:18px}
+h2{font-size:19px;color:#c4b5fd}
+label{display:block;margin:15px 0 7px;color:#cbd5e1}
+input,select,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #475569;background:#0b1427;color:white;font-size:15px}
+textarea{min-height:95px;resize:vertical}
+button{border:0;border-radius:9px;padding:13px 17px;font-weight:bold;cursor:pointer;margin:7px 5px 0 0}
+.primary{background:#8b5cf6;color:white}
+.secondary{background:#334155;color:white}
+.scene{background:#202c43;border-radius:10px;padding:15px;margin:12px 0}
+.scene h3{color:#c4b5fd}
+.small{color:#94a3b8;font-size:13px}
+#output{line-height:1.6}
+footer{text-align:center;color:#64748b;padding:25px}
 </style>
 </head>
 <body>
-<div class="container">
+<header>
 <h1>🎮 Roblox Story Creator</h1>
-<p>Create your own Roblox adventure stories!</p>
-<textarea id="idea" placeholder="Write your story idea here..."></textarea>
-<br>
-<button onclick="createStory()">Create Story</button>
-<div id="result"></div>
-</div>
+<p>Turn your imagination into amazing Roblox adventures.</p>
+</header>
+
+<main>
+<section class="panel">
+<h2>✨ Create Your Story</h2>
+
+<label>Story title</label>
+<input id="title" placeholder="The Mystery of the Golden Portal">
+
+<label>Story idea</label>
+<textarea id="idea" placeholder="Describe your adventure idea..."></textarea>
+
+<label>Main character</label>
+<input id="hero" placeholder="Alex, a brave Roblox explorer">
+
+<label>Story genre</label>
+<select id="genre">
+<option>Adventure</option>
+<option>Horror</option>
+<option>Comedy</option>
+<option>Fantasy</option>
+<option>Mystery</option>
+<option>Christmas</option>
+<option>Action</option>
+</select>
+
+<label>Video duration</label>
+<select id="duration">
+<option value="4">40 seconds (4 scenes)</option>
+<option value="6">60 seconds (6 scenes)</option>
+<option value="8">80 seconds (8 scenes)</option>
+</select>
+
+<button class="primary" onclick="generate()">🚀 Generate Story</button>
+<button class="secondary" onclick="clearAll()">Clear</button>
+</section>
+
+<section class="panel">
+<h2>📖 Your Storyboard</h2>
+<div id="output" class="small">Your generated story will appear here.</div>
+<button class="secondary" onclick="copyStory()">📋 Copy Story</button>
+<button class="secondary" onclick="downloadStory()">⬇ Download TXT</button>
+</section>
+
+<section class="panel">
+<h2>💡 Storytelling Tips</h2>
+<p>1. Start with an exciting hook.</p>
+<p>2. Give every character a clear goal.</p>
+<p>3. Add unexpected twists.</p>
+<p>4. End with a memorable moment.</p>
+</section>
+</main>
+
+<footer>Roblox Story Creator · Open Source Project</footer>
+
 <script>
-function createStory() {
-  const idea = document.getElementById("idea").value.trim();
-  const result = document.getElementById("result");
+let currentStory = "";
 
-  if (!idea) {
-    result.textContent = "Please enter a story idea first!";
-    return;
-  }
+function generate(){
+const title = document.getElementById("title").value.trim() || "Untitled Adventure";
+const idea = document.getElementById("idea").value.trim();
+const hero = document.getElementById("hero").value.trim() || "A brave Roblox hero";
+const genre = document.getElementById("genre").value;
+const count = Number(document.getElementById("duration").value);
+const output = document.getElementById("output");
 
-  result.textContent =
-    "YOUR ROBLOX STORY\n\n" +
-    idea +
-    "\n\nSCENE 1: A mysterious adventure begins.\n" +
-    "SCENE 2: The heroes discover an unexpected secret.\n" +
-    "SCENE 3: A new challenge appears!\n\n" +
-    "THE END... OR IS IT?";
+if(!idea){
+output.textContent = "Please enter your story idea first!";
+return;
+}
+
+const hooks = [
+"Everything seemed normal until something strange happened...",
+"Suddenly, a mysterious signal appeared!",
+"An unexpected visitor changed everything!",
+"A hidden secret was about to be discovered!"
+];
+
+const events = [
+" discovers a mysterious clue.",
+" faces an unexpected challenge.",
+" meets someone who knows the secret.",
+" finds a hidden path.",
+" must make a difficult choice.",
+" discovers that nothing is as it seems.",
+" faces the final challenge.",
+" reaches an unexpected ending."
+];
+
+let scenes = [];
+for(let i=0;i<count;i++){
+let description;
+if(i===0) description=hooks[Math.floor(Math.random()*hooks.length)]+" "+idea;
+else if(i===count-1) description=hero+" finally solves the mystery, but a new adventure is waiting...";
+else description=hero+events[(i-1)%events.length];
+
+scenes.push({
+number:i+1,
+time:(i*10)+"–"+((i+1)*10)+" seconds",
+description
+});
+}
+
+currentStory =
+"TITLE: "+title+"\nGENRE: "+genre+
+"\nHERO: "+hero+"\n\nIDEA: "+idea+"\n\n"+
+scenes.map(s=>"SCENE "+s.number+" ("+s.time+")\n"+s.description).join("\n\n");
+
+output.innerHTML="";
+const heading=document.createElement("h3");
+heading.textContent=title;
+output.appendChild(heading);
+
+const info=document.createElement("p");
+info.className="small";
+info.textContent=genre+" · "+count*10+" seconds";
+output.appendChild(info);
+
+scenes.forEach(s=>{
+const card=document.createElement("div");
+card.className="scene";
+const h=document.createElement("h3");
+h.textContent="Scene "+s.number+" · "+s.time;
+const p=document.createElement("p");
+p.textContent=s.description;
+card.append(h,p);
+output.appendChild(card);
+});
+}
+
+function copyStory(){
+if(!currentStory){alert("Generate a story first!");return;}
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(currentStory)
+.then(()=>alert("Story copied!"))
+.catch(()=>alert("Please select and copy the story manually."));
+}else{
+alert("Clipboard is unavailable. Use Download TXT instead.");
+}
+}
+
+function downloadStory(){
+if(!currentStory){alert("Generate a story first!");return;}
+const blob=new Blob([currentStory],{type:"text/plain"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="roblox-story.txt";
+a.click();
+URL.revokeObjectURL(url);
+}
+
+function clearAll(){
+document.getElementById("title").value="";
+document.getElementById("idea").value="";
+document.getElementById("hero").value="";
+document.getElementById("output").textContent="Your generated story will appear here.";
+currentStory="";
 }
 </script>
 </body>
 </html>
-
