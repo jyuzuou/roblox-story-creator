@@ -1,1 +1,76 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Story Creator</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 15px;
+}
+textarea {
+  width: 95%;
+  height: 150px;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: #f59e0b;
+  border: none;
+  padding: 12px 25px;
+  margin-top: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#result {
+  margin-top: 20px;
+  white-space: pre-wrap;
+  text-align: left;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎮 Roblox Story Creator</h1>
+<p>Create your own Roblox adventure stories!</p>
+<textarea id="idea" placeholder="Write your story idea here..."></textarea>
+<br>
+<button onclick="createStory()">Create Story</button>
+<div id="result"></div>
+</div>
+<script>
+function createStory() {
+  const idea = document.getElementById("idea").value.trim();
+  const result = document.getElementById("result");
+
+  if (!idea) {
+    result.textContent = "Please enter a story idea first!";
+    return;
+  }
+
+  result.textContent =
+    "YOUR ROBLOX STORY\n\n" +
+    idea +
+    "\n\nSCENE 1: A mysterious adventure begins.\n" +
+    "SCENE 2: The heroes discover an unexpected secret.\n" +
+    "SCENE 3: A new challenge appears!\n\n" +
+    "THE END... OR IS IT?";
+}
+</script>
+</body>
+</html>
+
