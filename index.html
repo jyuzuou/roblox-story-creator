@@ -3,193 +3,556 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roblox Story Creator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Studio AI</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#080b16;
+  --panel:#111729;
+  --border:#252e45;
+  --purple:#8857ff;
+  --blue:#4388ff;
+  --text:#f5f6ff;
+  --muted:#929bb3;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#f8fafc;font-family:Arial,sans-serif}
-header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#312e81,#7c3aed)}
-header h1{font-size:30px;margin:0 0 10px}
-header p{color:#e0e7ff}
-main{max-width:850px;margin:25px auto;padding:15px}
-.panel{background:#151e32;border:1px solid #293650;border-radius:16px;padding:20px;margin-bottom:18px}
-h2{font-size:19px;color:#c4b5fd}
-label{display:block;margin:15px 0 7px;color:#cbd5e1}
-input,select,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #475569;background:#0b1427;color:white;font-size:15px}
-textarea{min-height:95px;resize:vertical}
-button{border:0;border-radius:9px;padding:13px 17px;font-weight:bold;cursor:pointer;margin:7px 5px 0 0}
-.primary{background:#8b5cf6;color:white}
-.secondary{background:#334155;color:white}
-.scene{background:#202c43;border-radius:10px;padding:15px;margin:12px 0}
-.scene h3{color:#c4b5fd}
-.small{color:#94a3b8;font-size:13px}
-#output{line-height:1.6}
-footer{text-align:center;color:#64748b;padding:25px}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  width:500px;
+  height:500px;
+  background:#652aff;
+  filter:blur(180px);
+  opacity:.13;
+  top:-220px;
+  left:20%;
+  pointer-events:none;
+}
+
+nav{
+  height:75px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff12;
+  position:relative;
+  z-index:2;
+  background:#080b16cc;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+
+.logo span{color:#a98aff}
+
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.nav-tag{
+  font-size:12px;
+  color:#b9a5ff;
+  background:#8857ff20;
+  padding:8px 13px;
+  border:1px solid #8857ff50;
+  border-radius:30px;
+}
+
+.hero{
+  text-align:center;
+  padding:85px 20px 45px;
+  position:relative;
+}
+
+.hero-tag{
+  display:inline-block;
+  padding:9px 15px;
+  border:1px solid #8857ff55;
+  background:#8857ff17;
+  color:#c2aaff;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:25px;
+}
+
+.hero h1{
+  font-size:clamp(38px,7vw,67px);
+  font-weight:900;
+  letter-spacing:-3px;
+  line-height:1.12;
+  margin:0 auto 20px;
+  max-width:850px;
+}
+
+.gradient{
+  background:linear-gradient(90deg,#a98aff,#579aff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.7;
+  max-width:580px;
+  margin:0 auto;
+}
+
+main{
+  max-width:1000px;
+  padding:0 20px 70px;
+  margin:auto;
+}
+
+.panel{
+  background:linear-gradient(145deg,#151d32,#101626);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:27px;
+  margin-bottom:22px;
+  box-shadow:0 15px 50px #0002;
+}
+
+.panel-title{
+  font-size:19px;
+  font-weight:800;
+  margin:0 0 7px;
+}
+
+.panel-sub{
+  color:var(--muted);
+  font-size:13px;
+  margin:0 0 24px;
+  line-height:1.6;
+}
+
+label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  color:#d8def0;
+  margin:18px 0 9px;
+}
+
+input,textarea,select{
+  width:100%;
+  background:#0b1120;
+  color:white;
+  border:1px solid #303c56;
+  border-radius:11px;
+  padding:15px;
+  font-size:14px;
+  font-family:inherit;
+  outline:none;
+  transition:.2s;
+}
+
+input:focus,textarea:focus,select:focus{
+  border-color:#956aff;
+  box-shadow:0 0 0 3px #8857ff19;
+}
+
+textarea{
+  min-height:130px;
+  resize:vertical;
+  line-height:1.6;
+}
+
+input::placeholder,textarea::placeholder{
+  color:#69748d;
+}
+
+select option{background:#111729}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+
+.primary{
+  width:100%;
+  margin-top:24px;
+  padding:17px;
+  border:0;
+  border-radius:12px;
+  color:white;
+  font-weight:800;
+  font-size:15px;
+  cursor:pointer;
+  background:linear-gradient(100deg,#7847ef,#477dff);
+  box-shadow:0 8px 30px #754cff35;
+  transition:.2s;
+}
+
+.primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 35px #754cff55;
+}
+
+.secondary{
+  background:#202a40;
+  border:1px solid #35415c;
+  color:white;
+  padding:12px 17px;
+  border-radius:10px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.secondary:hover{background:#2c3854}
+
+.output{
+  min-height:100px;
+  color:#9ca8c0;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.scene{
+  background:#0c1425;
+  border:1px solid #283550;
+  border-radius:13px;
+  padding:19px;
+  margin:14px 0;
+}
+
+.scene h3{
+  color:#b9a0ff;
+  font-size:14px;
+  margin:0 0 12px;
+}
+
+.scene p{
+  color:#d3daeb;
+  font-size:13px;
+  line-height:1.8;
+  margin:0;
+}
+
+.scene-number{
+  color:#8391ae;
+  font-size:11px;
+  margin-bottom:8px;
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+
+.actions button{margin:0}
+
+.tips{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+
+.tip{
+  background:#0c1425;
+  border:1px solid #26334c;
+  padding:17px;
+  border-radius:12px;
+  font-size:13px;
+  color:#c4cce0;
+  line-height:1.6;
+}
+
+.tip b{
+  display:block;
+  color:#bba5ff;
+  margin-bottom:6px;
+}
+
+footer{
+  border-top:1px solid #ffffff12;
+  padding:30px 15px;
+  text-align:center;
+  color:#64708a;
+  font-size:12px;
+}
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  color:#a7f3d0;
+}
+
+.dot{
+  width:7px;
+  height:7px;
+  background:#34d399;
+  border-radius:50%;
+}
+
+@media(max-width:600px){
+  nav{padding:0 17px;height:65px}
+  .logo{font-size:17px}
+  .hero{padding:65px 15px 35px}
+  .hero h1{letter-spacing:-2px}
+  .hero p{font-size:14px}
+  .panel{padding:19px}
+  .grid,.tips{grid-template-columns:1fr}
+  main{padding:0 13px 45px}
+}
 </style>
 </head>
+
 <body>
-<header>
-<h1>🎮 Roblox Story Creator</h1>
-<p>Turn your imagination into amazing Roblox adventures.</p>
-</header>
+
+<nav>
+  <div class="logo">🎮 ROBLOX <span>STUDIO AI</span></div>
+  <div class="nav-right">
+    <span class="nav-tag">✦ CREATOR STUDIO</span>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">✦ YOUR ROBLOX VIDEO CREATION TOOL</div>
+  <h1>Turn Your Ideas Into <span class="gradient">Roblox Stories</span></h1>
+  <p>Create exciting Roblox adventures, cinematic scenes and unforgettable stories. Your imagination starts here.</p>
+</section>
 
 <main>
+
 <section class="panel">
-<h2>✨ Create Your Story</h2>
+  <h2 class="panel-title">✨ Create Your Story</h2>
+  <p class="panel-sub">Describe your idea and customize your Roblox adventure.</p>
 
-<label>Story title</label>
-<input id="title" placeholder="The Mystery of the Golden Portal">
+  <label>Story Title</label>
+  <input id="title" placeholder="The Mystery of the Golden Portal">
 
-<label>Story idea</label>
-<textarea id="idea" placeholder="Describe your adventure idea..."></textarea>
+  <label>Your Story Idea</label>
+  <textarea id="idea" placeholder="Describe what happens in your video. Example: Two Roblox friends discover a mysterious golden portal in an abandoned village..."></textarea>
 
-<label>Main character</label>
-<input id="hero" placeholder="Alex, a brave Roblox explorer">
+  <label>Main Character</label>
+  <input id="hero" placeholder="Alex, a brave Roblox explorer">
 
-<label>Story genre</label>
-<select id="genre">
-<option>Adventure</option>
-<option>Horror</option>
-<option>Comedy</option>
-<option>Fantasy</option>
-<option>Mystery</option>
-<option>Christmas</option>
-<option>Action</option>
-</select>
+  <div class="grid">
+    <div>
+      <label>Story Genre</label>
+      <select id="genre">
+        <option>Adventure</option>
+        <option>Horror</option>
+        <option>Comedy</option>
+        <option>Fantasy</option>
+        <option>Mystery</option>
+        <option>Christmas</option>
+        <option>Action</option>
+        <option>Science Fiction</option>
+      </select>
+    </div>
 
-<label>Video duration</label>
-<select id="duration">
-<option value="4">40 seconds (4 scenes)</option>
-<option value="6">60 seconds (6 scenes)</option>
-<option value="8">80 seconds (8 scenes)</option>
-</select>
+    <div>
+      <label>Video Duration</label>
+      <select id="duration">
+        <option value="4">40 Seconds</option>
+        <option value="6" selected>60 Seconds</option>
+        <option value="8">80 Seconds</option>
+      </select>
+    </div>
+  </div>
 
-<button class="primary" onclick="generate()">🚀 Generate Story</button>
-<button class="secondary" onclick="clearAll()">Clear</button>
+  <button class="primary" onclick="generate()">🚀 GENERATE STORY</button>
+  <div style="text-align:center;margin-top:13px">
+    <span class="status"><span class="dot"></span> Story generator ready</span>
+  </div>
 </section>
 
 <section class="panel">
-<h2>📖 Your Storyboard</h2>
-<div id="output" class="small">Your generated story will appear here.</div>
-<button class="secondary" onclick="copyStory()">📋 Copy Story</button>
-<button class="secondary" onclick="downloadStory()">⬇ Download TXT</button>
+  <h2 class="panel-title">🎬 Your Storyboard</h2>
+  <p class="panel-sub">Your story scenes will appear here.</p>
+
+  <div id="output" class="output">
+    <div style="text-align:center;padding:30px 5px">
+      <div style="font-size:40px">🎥</div>
+      <p>Your creative adventure is waiting...</p>
+      <p style="font-size:12px;color:#68748c">Enter your idea above to get started.</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="secondary" onclick="copyStory()">📋 Copy Story</button>
+    <button class="secondary" onclick="downloadStory()">⬇ Download TXT</button>
+    <button class="secondary" onclick="clearAll()">↻ Reset</button>
+  </div>
 </section>
 
 <section class="panel">
-<h2>💡 Storytelling Tips</h2>
-<p>1. Start with an exciting hook.</p>
-<p>2. Give every character a clear goal.</p>
-<p>3. Add unexpected twists.</p>
-<p>4. End with a memorable moment.</p>
+  <h2 class="panel-title">💡 Creator Tips</h2>
+  <p class="panel-sub">Make your Roblox videos more exciting.</p>
+
+  <div class="tips">
+    <div class="tip"><b>⚡ Strong Hook</b>Start with a surprising event that catches attention.</div>
+    <div class="tip"><b>🎭 Interesting Characters</b>Give your heroes unique personalities.</div>
+    <div class="tip"><b>🔥 Unexpected Twists</b>Keep viewers curious about what happens next.</div>
+    <div class="tip"><b>🎬 Epic Ending</b>Finish with a memorable moment or a cliffhanger.</div>
+  </div>
 </section>
+
 </main>
 
-<footer>Roblox Story Creator · Open Source Project</footer>
+<footer>
+  ROBLOX STUDIO AI · CREATE SOMETHING AMAZING
+  <br><br>
+  Made for creative storytellers.
+</footer>
 
 <script>
 let currentStory = "";
 
 function generate(){
-const title = document.getElementById("title").value.trim() || "Untitled Adventure";
-const idea = document.getElementById("idea").value.trim();
-const hero = document.getElementById("hero").value.trim() || "A brave Roblox hero";
-const genre = document.getElementById("genre").value;
-const count = Number(document.getElementById("duration").value);
-const output = document.getElementById("output");
+  const title = document.getElementById("title").value.trim() || "Untitled Adventure";
+  const idea = document.getElementById("idea").value.trim();
+  const hero = document.getElementById("hero").value.trim() || "A brave Roblox hero";
+  const genre = document.getElementById("genre").value;
+  const count = Number(document.getElementById("duration").value);
+  const output = document.getElementById("output");
 
-if(!idea){
-output.textContent = "Please enter your story idea first!";
-return;
-}
+  if(!idea){
+    alert("Please enter your story idea first!");
+    return;
+  }
 
-const hooks = [
-"Everything seemed normal until something strange happened...",
-"Suddenly, a mysterious signal appeared!",
-"An unexpected visitor changed everything!",
-"A hidden secret was about to be discovered!"
-];
+  const scenes = [
+    "A mysterious event suddenly changes everything.",
+    "The hero discovers an unexpected clue.",
+    "A dangerous challenge appears.",
+    "An unexpected character reveals a secret.",
+    "The hero must make an important decision.",
+    "Everything takes an unexpected turn.",
+    "The final challenge begins.",
+    "A surprising ending reveals a new mystery."
+  ];
 
-const events = [
-" discovers a mysterious clue.",
-" faces an unexpected challenge.",
-" meets someone who knows the secret.",
-" finds a hidden path.",
-" must make a difficult choice.",
-" discovers that nothing is as it seems.",
-" faces the final challenge.",
-" reaches an unexpected ending."
-];
+  const result = [];
 
-let scenes = [];
-for(let i=0;i<count;i++){
-let description;
-if(i===0) description=hooks[Math.floor(Math.random()*hooks.length)]+" "+idea;
-else if(i===count-1) description=hero+" finally solves the mystery, but a new adventure is waiting...";
-else description=hero+events[(i-1)%events.length];
+  for(let i=0;i<count;i++){
+    let description;
 
-scenes.push({
-number:i+1,
-time:(i*10)+"–"+((i+1)*10)+" seconds",
-description
-});
-}
+    if(i===0){
+      description = "OPENING SCENE: "+idea+" The camera slowly moves toward "+hero+". Something mysterious is about to happen.";
+    }else if(i===count-1){
+      description = "FINAL SCENE: "+hero+" faces the ultimate challenge. The story reaches an exciting conclusion, but a mysterious new adventure is waiting...";
+    }else{
+      description = scenes[i]+" "+hero+" continues the adventure. The story develops with new discoveries and unexpected events.";
+    }
 
-currentStory =
-"TITLE: "+title+"\nGENRE: "+genre+
-"\nHERO: "+hero+"\n\nIDEA: "+idea+"\n\n"+
-scenes.map(s=>"SCENE "+s.number+" ("+s.time+")\n"+s.description).join("\n\n");
+    result.push({
+      number:i+1,
+      time:(i*10)+" - "+((i+1)*10)+" sec",
+      description:description
+    });
+  }
 
-output.innerHTML="";
-const heading=document.createElement("h3");
-heading.textContent=title;
-output.appendChild(heading);
+  currentStory =
+    "TITLE: "+title+
+    "\nGENRE: "+genre+
+    "\nHERO: "+hero+
+    "\nDURATION: "+count*10+" seconds"+
+    "\nIDEA: "+idea+"\n\n"+
+    result.map(s=>"SCENE "+s.number+" ("+s.time+")\n"+s.description).join("\n\n");
 
-const info=document.createElement("p");
-info.className="small";
-info.textContent=genre+" · "+count*10+" seconds";
-output.appendChild(info);
+  output.innerHTML="";
 
-scenes.forEach(s=>{
-const card=document.createElement("div");
-card.className="scene";
-const h=document.createElement("h3");
-h.textContent="Scene "+s.number+" · "+s.time;
-const p=document.createElement("p");
-p.textContent=s.description;
-card.append(h,p);
-output.appendChild(card);
-});
+  const heading=document.createElement("h3");
+  heading.textContent=title;
+  heading.style.color="#b9a0ff";
+  output.appendChild(heading);
+
+  const info=document.createElement("p");
+  info.textContent=genre+" · "+count*10+" seconds · "+count+" scenes";
+  info.style.color="#8e9ab3";
+  output.appendChild(info);
+
+  result.forEach(s=>{
+    const card=document.createElement("div");
+    card.className="scene";
+
+    const number=document.createElement("div");
+    number.className="scene-number";
+    number.textContent="SCENE "+String(s.number).padStart(2,"0");
+
+    const h=document.createElement("h3");
+    h.textContent="🎬 "+s.time;
+
+    const p=document.createElement("p");
+    p.textContent=s.description;
+
+    card.append(number,h,p);
+    output.appendChild(card);
+  });
+
+  output.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function copyStory(){
-if(!currentStory){alert("Generate a story first!");return;}
-if(navigator.clipboard && window.isSecureContext){
-navigator.clipboard.writeText(currentStory)
-.then(()=>alert("Story copied!"))
-.catch(()=>alert("Please select and copy the story manually."));
-}else{
-alert("Clipboard is unavailable. Use Download TXT instead.");
-}
+  if(!currentStory){
+    alert("Generate a story first!");
+    return;
+  }
+
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(currentStory)
+    .then(()=>alert("Story copied successfully!"))
+    .catch(()=>alert("Unable to copy. Please use Download TXT."));
+  }else{
+    alert("Clipboard unavailable. Please use Download TXT.");
+  }
 }
 
 function downloadStory(){
-if(!currentStory){alert("Generate a story first!");return;}
-const blob=new Blob([currentStory],{type:"text/plain"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="roblox-story.txt";
-a.click();
-URL.revokeObjectURL(url);
+  if(!currentStory){
+    alert("Generate a story first!");
+    return;
+  }
+
+  const blob=new Blob([currentStory],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="roblox-story.txt";
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 function clearAll(){
-document.getElementById("title").value="";
-document.getElementById("idea").value="";
-document.getElementById("hero").value="";
-document.getElementById("output").textContent="Your generated story will appear here.";
-currentStory="";
+  document.getElementById("title").value="";
+  document.getElementById("idea").value="";
+  document.getElementById("hero").value="";
+  document.getElementById("genre").selectedIndex=0;
+  document.getElementById("duration").value="6";
+
+  document.getElementById("output").innerHTML=
+  '<div style="text-align:center;padding:30px 5px"><div style="font-size:40px">🎥</div><p>Your creative adventure is waiting...</p><p style="font-size:12px;color:#68748c">Enter your idea above to get started.</p></div>';
+
+  currentStory="";
 }
 </script>
+
 </body>
 </html>
